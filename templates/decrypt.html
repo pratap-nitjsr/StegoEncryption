@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Decrypt stego image</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Decrypt stego image</h1>
+      {% if error %}
+        <div class="alert error">{{ error }}</div>
+      {% endif %}
+      {% if success %}
+        <div class="alert success">{{ success }}</div>
+      {% endif %}
+
+      <div class="card">
+        <form action="/decrypt" method="post" enctype="multipart/form-data">
+          <label>Upload stego image</label>
+          <input type="file" name="file" accept="image/*" required>
+          <label>Passphrase</label>
+          <input type="password" name="passphrase" required>
+          <button type="submit">Decrypt</button>
+        </form>
+      </div>
+
+      {% if extracted %}
+        <div class="card">
+          <h3>Decrypted message</h3>
+          <pre>{{ extracted }}</pre>
+        </div>
+      {% endif %}
+
+      <footer>
+        <small>Image-only decryption page. Use the same passphrase used to hide the message.</small>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Steganography + Encryption</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <div class="container">
+      {% if error %}
+        <div class="alert error">{{ error }}</div>
+      {% endif %}
+      {% if success %}
+        <div class="alert success">{{ success }}</div>
+      {% endif %}
+      <div class="card">
+       
+          <body>
+            <div class="container">
+              <h1>Steganography & Encryption</h1>
+              <div class="card">
+                <p>Choose an action:</p>
+                <a class="btn-download" href="/encrypt">Encrypt & Hide (image)</a>
+                <a class="btn-download" href="/decrypt">Decrypt (image)</a>
+              </div>
+              <footer>
+                <small>Image steganography demo. Use encrypt page to produce a stego image, then decrypt page to recover the message.</small>
+              </footer>
+            </div>
+          </body>
+        </html>

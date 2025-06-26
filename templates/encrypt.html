@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encrypt & Hide</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Encrypt & Hide</h1>
+      {% if error %}
+        <div class="alert error">{{ error }}</div>
+      {% endif %}
+      {% if success %}
+        <div class="alert success">{{ success }}</div>
+      {% endif %}
+
+      <div class="card">
+        <form action="/hide" method="post" enctype="multipart/form-data">
+          <label>Upload image (PNG/JPG)</label>
+          <input type="file" name="file" accept="image/*" required>
+          <label>Passphrase</label>
+          <input type="password" name="passphrase" required>
+          <label>Message to hide</label>
+          <textarea name="message" rows="4" required></textarea>
+          <button type="submit">Encrypt & Hide</button>
+        </form>
+      </div>
+
+      {% if original_image %}
+        <div class="card">
+          <h3>Original Image</h3>
+          <img src="{{ original_image }}" alt="original" />
+        </div>
+      {% endif %}
+
+      {% if stego_image %}
+        <div class="card">
+          <h3>Stego Image</h3>
+          <img src="{{ stego_image }}" alt="stego" />
+          <div style="margin-top:8px;">
+            <a class="btn-download" href="{{ stego_image }}" download="stego.png">Download stego image</a>
+            <a class="btn-download" href="/decrypt">Go to decrypt page</a>
+          </div>
+        </div>
+      {% endif %}
+
+      <footer>
+        <small>Upload an image, set a passphrase and message, then click Encrypt & Hide. Download the stego image and use the decrypt page to recover the message.</small>
+      </footer>
+    </div>
+  </body>
+</html>
